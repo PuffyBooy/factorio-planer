@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Ein Fabrikplaner für Factorio als Webseite. Man wählt ein Produkt und eine Menge pro Minute und bekommt einen gezeichneten Bauplan mit Maschinen, Fließbändern, Greifarmen und Strommasten, Schritt für Schritt zum Nachbauen, dazu Materialliste und Blaupausen-Code. Dunkler, erdiger Werkstatt-Look mit zoombarem Raster, Lineal und Icon-Slots, eigene Symbole; Bilder aus der eigenen Spielinstallation lassen sich lokal laden. Auch: Factorio calculator, layout planner, blueprint generator.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#35322e;--deep:#262422;--slot:#181716;--line:#5d574f;--ink:#f6f2ea;--soft:#cbc3b6;--hot:#ffd53d;--hotink:#231d08}
+:root{color-scheme:dark;--bg:#35322e;--deep:#262422;--slot:#575149;--line:#5d574f;--ink:#f6f2ea;--soft:#cbc3b6;--hot:#ffd53d;--hotink:#231d08}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:700;line-height:1.1;margin:0}
@@ -270,7 +270,7 @@ function zoom(f, cx = W0 / 2, cy = H0 / 2) { const z = Math.max(3, Math.min(64, 
 function icon(id, x, y, s) { g.drawImage(sprite(id), x, y, s, s); }
 // Einheitlicher Slot: dunkles, neutrales Feld mit Rand, damit jedes Icon gleich gut lesbar ist
 function slot(id, x, y, s) {
-  g.fillStyle = '#6f685e'; g.fillRect(x, y, s, s); g.fillStyle = '#0f0e0d'; g.fillRect(x, y, s * .96, s * .96); g.fillStyle = '#2b2927'; g.fillRect(x + s * .04, y + s * .04, s * .92, s * .92);
+  g.fillStyle = '#6f685e'; g.fillRect(x, y, s, s); g.fillStyle = '#0f0e0d'; g.fillRect(x, y, s * .96, s * .96); g.fillStyle = '#5f5951'; g.fillRect(x + s * .04, y + s * .04, s * .92, s * .92);
   icon(id, x + s * .09, y + s * .09, s * .82);
 }
 // Boden: selbst gestreute Erde, 16 × 16 Felder, nahtlos wiederholt
@@ -301,7 +301,6 @@ function ent(e) {
     g.strokeStyle = c; g.lineWidth = Math.max(1.5, z * .13); g.beginPath(); g.moveTo(z / 2, z * (.5 - far + .05)); g.lineTo(z / 2, z * .95); g.stroke();
     g.fillStyle = c; g.beginPath(); g.moveTo(z * .22, z * .78); g.lineTo(z * .78, z * .78); g.lineTo(z * .5, z * 1.16); g.fill();
     g.beginPath(); g.arc(z / 2, z * (.5 - far + .05), z * .13, 0, 7); g.fill();
-  } else if (e.pole && IMG[e.name] && z >= 11) { slot(e.name, z * .04, z * .04, z * .92);
   } else if (e.pole) {
     g.fillStyle = 'rgba(0,0,0,.4)'; g.beginPath(); g.arc(z * .55, z * .58, z * .38, 0, 7); g.fill();
     g.fillStyle = '#fff'; g.beginPath(); g.arc(z / 2, z / 2, z * .36, 0, 7); g.fill();
@@ -316,7 +315,7 @@ function ent(e) {
       else {
         g.fillStyle = '#a7a59f'; g.fillRect(-z * .5, -z * .5, z * .07, z + .5); g.fillRect(z * .43, -z * .5, z * .07, z + .5);
         const big = z >= 11 && (e.x + e.y) % 2 === 0, k = .24; if (!big) { g.strokeStyle = c; g.lineWidth = Math.max(1, z * .1); g.beginPath(); g.moveTo(-z * k, z * .16); g.lineTo(0, -z * .14); g.lineTo(z * k, z * .16); g.stroke(); }
-        else { g.rotate(-e.dir * Math.PI / 8); const v = e.dir % 8 === 0, l = e.items[0], q = e.items[1] || l, a = e.dir === 4 || e.dir === 8 ? 1 : -1, d = z * .22, f = z * .56;
+        else { g.rotate(-e.dir * Math.PI / 8); const v = e.dir % 8 === 0, l = e.items[0], q = e.items[1] || l, a = e.dir === 4 || e.dir === 8 ? 1 : -1, d = z * .23, f = z * .62;
           // linke Bandseite in Fahrtrichtung: nach rechts = oben, nach unten = rechts
           const P = v ? [[a * d, 0], [-a * d, 0]] : [[0, -a * d], [0, a * d]]; [l, q].forEach((id, i) => icon(id, P[i][0] - f / 2, P[i][1] - f / 2, f)); }
       }
