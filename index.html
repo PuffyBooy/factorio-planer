@@ -1,13 +1,10 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Factorio Fabrikplaner</title>
-<meta name="claude:search" content="Ein Fabrikplaner für Factorio als Webseite. Man wählt ein Produkt und eine Menge pro Minute und bekommt einen gezeichneten Bauplan mit Maschinen, Fließbändern, Greifarmen und Strommasten, Schritt für Schritt zum Nachbauen, dazu Materialliste und Blaupausen-Code. Blaue Blaupausen-Optik mit zoombarem Raster, eigene Symbole; Bilder aus der eigenen Spielinstallation lassen sich lokal laden. Auch: Factorio calculator, layout planner, blueprint generator.">
+<meta name="claude:search" content="Ein Fabrikplaner für Factorio als Webseite. Man wählt ein Produkt und eine Menge pro Minute und bekommt einen gezeichneten Bauplan mit Maschinen, Fließbändern, Greifarmen und Strommasten, Schritt für Schritt zum Nachbauen, dazu Materialliste und Blaupausen-Code. Dunkler, erdiger Werkstatt-Look mit zoombarem Raster, Lineal und Icon-Slots, eigene Symbole; Bilder aus der eigenen Spielinstallation lassen sich lokal laden. Auch: Factorio calculator, layout planner, blueprint generator.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:light-dark(#1a559b,#0c2a50);--deep:light-dark(#123f78,#081d3a);--line:light-dark(#5a8cc7,#2f5688);--ink:#fff;--soft:#cfe0f5;--hot:#ffd53d;--hotink:#14263d}
-:root:not([data-theme=dark]){--bg:#1a559b;--deep:#123f78;--line:#5a8cc7}
-:root[data-theme=dark]{--bg:#0c2a50;--deep:#081d3a;--line:#2f5688}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c2a50;--deep:#081d3a;--line:#2f5688}}
+:root{color-scheme:dark;--bg:#35322e;--deep:#262422;--slot:#181716;--line:#5d574f;--ink:#f6f2ea;--soft:#cbc3b6;--hot:#ffd53d;--hotink:#231d08}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:700;line-height:1.1;margin:0}
@@ -16,7 +13,7 @@ button{min-height:44px;border:1px solid var(--line);background:var(--deep);borde
 button:hover{border-color:#fff}:focus-visible{outline:3px solid var(--hot);outline-offset:1px}
 button:disabled{opacity:.4;cursor:default}
 .hot{background:var(--hot);color:var(--hotink);border-color:var(--hot);font-weight:600}
-.ic{width:32px;height:32px;flex:none;display:block;object-fit:contain}
+.ic{width:42px;height:42px;padding:4px;flex:none;display:block;object-fit:contain;background:var(--slot);border:1px solid #0e0d0c;border-bottom-color:#6b645a;border-right-color:#6b645a;border-radius:3px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -25,6 +22,7 @@ header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;padding:14px 16
 header h1{font-size:32px;align-self:center;margin-right:auto}
 .f{display:grid;gap:3px;font-size:14px;color:var(--soft)}
 #pick{display:flex;align-items:center;gap:10px;width:min(340px,100%);text-align:left;color:#fff;font-size:16px;font-weight:600}
+#pick{padding:0 12px 0 1px}#pick .ic{width:42px;height:42px}
 #pick span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pickf{position:relative;width:min(340px,100%)}.pickf #pick{width:100%}
 #pop{position:absolute;z-index:5;top:100%;right:0;width:min(420px,calc(100vw - 32px));max-height:min(60vh,460px);overflow:auto;background:var(--deep);border:1px solid #fff;border-radius:4px;padding:10px;color:#fff;margin-top:4px}
@@ -47,7 +45,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;border-top:1px solid
 #cv{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #cv:active{cursor:grabbing}
 .zoom{position:absolute;right:12px;top:12px;display:grid;gap:6px}.zoom button{width:44px;padding:0;font-size:20px}
-#info{position:absolute;left:12px;bottom:12px;right:12px;width:fit-content;max-width:calc(100% - 24px);background:var(--deep);border:1px solid var(--line);border-radius:4px;padding:7px 12px;font-size:15px;pointer-events:none}
+#info .ic{width:50px;height:50px;padding:8px}#info{display:flex;align-items:center;gap:12px;position:absolute;left:12px;bottom:12px;right:12px;width:fit-content;max-width:calc(100% - 24px);background:var(--deep);border:1px solid var(--line);border-radius:4px;padding:7px 12px;font-size:16px;line-height:1.25;pointer-events:none}#info small{display:block;color:var(--soft);font-size:14px}
 aside{height:calc(100dvh - 92px);min-height:420px;overflow:auto;background:var(--deep)}
 nav{display:flex;position:sticky;top:0;background:var(--deep);z-index:2;border-bottom:1px solid var(--line)}
 nav button{flex:1;border:0;border-radius:0;padding:0 4px;background:none;color:var(--soft);min-height:50px}
@@ -151,7 +149,7 @@ function ui() {
   document.querySelectorAll('nav button').forEach(b => { const on = b.dataset.t === st.tab; b.setAttribute('aria-selected', on); $('t-' + b.dataset.t).hidden = !on; });
   const limited = B.some(b => b.arms.limited), machines = B.reduce((a, b) => a + b.n, 0);
   $('t-bau').innerHTML = `<h2>${s < 0 ? 'So baust du es nach' : 'Schritt ' + (s + 1) + ' von ' + B.length}</h2>
-    <p class="sub">${machines} Maschinen auf ${plan.w - 1} × ${plan.h} Feldern. Fang oben links an, 1 Kästchen ist 1 Feld im Spiel.</p>
+    <p class="sub">${machines} Maschinen auf ${plan.w - 1} × ${plan.h} Feldern. 1 Kästchen ist 1 Feld im Spiel, die Zahlen am Rand zählen Spalten und Zeilen.</p>
     ${plan.copies > 1 ? `<div class="note">Diese Menge passt nicht auf ein Band pro Zutat. Bau den Plan <b>${plan.copies} ×</b> nebeneinander, jeder liefert ${fmt(o.rate / plan.copies)} pro Minute. Mit schnelleren Bändern werden es weniger.</div>` : ''}
     <div class="nav2"><button data-go="${s - 1}" ${s < 0 ? 'disabled' : ''}>${s === 0 ? 'Ganzer Plan' : 'Zurück'}</button><button class="hot" data-go="${s + 1 >= B.length ? -1 : s + 1}" data-ok="${s}">${s < 0 ? 'Schritt 1 starten' : s + 1 >= B.length ? 'Fertig gebaut' : 'Gebaut, weiter'}</button></div>
     <ol class="steps">${B.map((b, i) => `<li><button data-go="${i}" class="${i === s ? 'on' : ''}" ${i === s ? 'aria-current="step"' : ''}><span class="n">${i + 1}</span>${ic(b.id)}<b>${b.n} × ${ITEMS[b.id].name}${b.rows > 1 ? ` (Reihe ${b.row + 1} von ${b.rows})` : ''}</b>${st.done.includes(i) ? '<span class="ok">gebaut</span>' : ''}</button>
@@ -260,8 +258,8 @@ const cv = $('cv'), g = cv.getContext('2d'); let W0 = 0, H0 = 0, dpr = 1, queued
 const draw = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; paint(); }); } };
 function fit() {
   if (!W0 || !plan) return;
-  const b = plan.blocks[st.step], head = 7;
-  const box = b ? [-2, b.y0 - 2, b.x1 + 4, b.y1 + 3] : [-2, -head, plan.w + 1, plan.h + 3];
+  const b = plan.blocks[st.step], head = 9;
+  const box = b ? [-3, b.y0 - 3, b.x1 + 4, b.y1 + 3] : [-3, -head, plan.w + 1, plan.h + 3];
   const bw = box[2] - box[0], bh = box[3] - box[1];
   view.z = Math.max(W0 < 600 ? 9 : 7, Math.min(40, Math.min(W0 / bw, (H0 - 50) / bh)));
   const cw = bw * view.z, ch = bh * view.z;
@@ -270,40 +268,53 @@ function fit() {
 }
 function zoom(f, cx = W0 / 2, cy = H0 / 2) { const z = Math.max(3, Math.min(64, view.z * f)), k = z / view.z; view.x = (view.x + cx) * k - cx; view.y = (view.y + cy) * k - cy; view.z = z; touched = true; draw(); }
 function icon(id, x, y, s) { g.drawImage(sprite(id), x, y, s, s); }
+// Einheitlicher Slot: dunkles, neutrales Feld mit Rand, damit jedes Icon gleich gut lesbar ist
+function slot(id, x, y, s) {
+  g.fillStyle = '#6f685e'; g.fillRect(x, y, s, s); g.fillStyle = '#0f0e0d'; g.fillRect(x, y, s * .96, s * .96); g.fillStyle = '#2b2927'; g.fillRect(x + s * .04, y + s * .04, s * .92, s * .92);
+  icon(id, x + s * .09, y + s * .09, s * .82);
+}
+// Boden: selbst gestreute Erde, 16 × 16 Felder, nahtlos wiederholt
+const soil = (() => { const c = document.createElement('canvas'), q = c.getContext('2d'), n = c.width = c.height = 512; let a = 7; const rnd = () => (a = a * 16807 % 2147483647) / 2147483647;
+  q.fillStyle = '#6a5a45'; q.fillRect(0, 0, n, n);
+  const dot = (x, y, w, h, f) => { q.fillStyle = f; for (const dx of [-n, 0, n]) for (const dy of [-n, 0, n]) { q.beginPath(); q.ellipse(x + dx, y + dy, w, h, 0, 0, 7); q.fill(); } };
+  for (let i = 0; i < 70; i++) dot(rnd() * n, rnd() * n, 20 + rnd() * 50, 14 + rnd() * 30, rnd() < .5 ? 'rgba(84,70,52,.16)' : 'rgba(128,110,84,.13)');
+  for (let i = 0; i < 260; i++) { const x = rnd() * n, y = rnd() * n, w = 1 + rnd() * 2.2; dot(x + 1, y + 1, w, w * .7, 'rgba(40,32,22,.35)'); dot(x, y, w, w * .7, 'rgba(150,134,108,.5)'); }
+  return c; })();
 const shade = (c, a) => `rgba(${parseInt(c.slice(1, 3), 16)},${parseInt(c.slice(3, 5), 16)},${parseInt(c.slice(5, 7), 16)},${a})`;
 const LCOL = { inserter: '#f0c63c', 'fast-inserter': '#58a8ee', 'long-handed-inserter': '#ff6a5a' };
 function ent(e) {
   const z = view.z, x = e.x * z - view.x, y = e.y * z - view.y;
   g.save(); g.textBaseline = 'middle'; g.translate(x, y);
   if (e.recipe) {
-    const s = e.w * z, c = ITEMS[e.recipe].color, m = s * .035, w = s - 2 * m, rr = (i, rad) => { g.beginPath(); g.roundRect(i, i, s - 2 * i, s - 2 * i, rad); };
-    g.fillStyle = 'rgba(0,0,0,.4)'; g.beginPath(); g.roundRect(m + s * .03, m + s * .05, w, w, s * .08); g.fill();
-    if (IMG[e.name]) { g.drawImage(IMG[e.name], 0, 0, s, s); g.fillStyle = 'rgba(8,16,28,.72)'; g.beginPath(); g.arc(s / 2, s / 2, s * .3, 0, 7); g.fill(); icon(e.recipe, s * .27, s * .27, s * .46); }
-    else {
-      const l = g.createLinearGradient(0, 0, 0, s); l.addColorStop(0, '#dfe6ec'); l.addColorStop(1, '#7d8b98'); g.fillStyle = l; rr(m, s * .09); g.fill();
-      g.fillStyle = '#1b2735'; rr(s * .1, s * .06); g.fill(); g.fillStyle = shade(c, .38); g.fill();
-      if (z > 9) { g.fillStyle = '#44515e'; for (const [x, y] of [[.07, .07], [.93, .07], [.07, .93], [.93, .93]]) { g.beginPath(); g.arc(s * x, s * y, s * .022, 0, 7); g.fill(); } }
-      const named = z >= 20 && e.w > 2; icon(e.recipe, s * .2, s * (named ? .11 : .2), s * .6);
-      if (named) { const f = Math.max(11, z * .4); g.font = `600 ${f}px "Barlow Semi Condensed",Barlow,sans-serif`; g.textAlign = 'center'; g.fillStyle = '#fff'; let t = ITEMS[e.recipe].name.replace(/ \(.*/, ''); while (g.measureText(t).width > s * .78 && t.length > 4) t = t.replace(/….*$/, '').slice(0, -1) + '…'; g.fillText(t, s / 2, s * .8); }
-    }
+    const s = e.w * z, box = (i, rad) => { g.beginPath(); g.roundRect(s * i, s * i, s * (1 - 2 * i), s * (1 - 2 * i), s * rad); };
+    g.fillStyle = 'rgba(0,0,0,.45)'; g.beginPath(); g.roundRect(s * .06, s * .08, s * .93, s * .93, s * .07); g.fill();
+    const l = g.createLinearGradient(0, 0, 0, s); l.addColorStop(0, '#c9ccc9'); l.addColorStop(1, '#7c827f'); g.fillStyle = l; box(.025, .07); g.fill(); g.strokeStyle = '#1a1918'; g.lineWidth = Math.max(1, z * .05); g.stroke();
+    g.fillStyle = ITEMS[e.recipe].color; g.fillRect(s * .16, s * .055, s * .68, s * .035);      // Farbstreifen des Produkts
+    if (z > 9) { g.fillStyle = '#3c403e'; for (const [x, y] of [[.085, .085], [.915, .085], [.085, .915], [.915, .915]]) { g.beginPath(); g.arc(s * x, s * y, s * .022, 0, 7); g.fill(); } }
+    const named = z >= 20 && e.w > 2, k = named ? .6 : .74; slot(e.recipe, s * (1 - k) / 2, s * (named ? .12 : .13), s * k);
+    if (named) { const f = Math.max(11, z * .42); g.font = `700 ${f}px "Barlow Semi Condensed",Barlow,sans-serif`; g.textAlign = 'center'; g.fillStyle = '#1a1918'; let t = ITEMS[e.recipe].name.replace(/ \(.*/, ''); while (g.measureText(t).width > s * .82 && t.length > 4) t = t.replace(/….*$/, '').slice(0, -1) + '…'; g.fillText(t, s / 2, s * .835); }
+    if (IMG[e.name] && z >= 14) slot(e.name, s * .7, s * .06, s * .27);      // kleines Bild der Maschine
   } else if (e.arm) {
     const c = LCOL[e.name], far = e.name[0] === 'l' ? 1.45 : .5;
-    g.fillStyle = '#0f2440'; g.fillRect(z * .22, z * .3, z * .56, z * .4);
+    g.fillStyle = 'rgba(0,0,0,.4)'; g.fillRect(z * .2, z * .32, z * .68, z * .5); g.fillStyle = '#c9ccc9'; g.fillRect(z * .16, z * .26, z * .68, z * .48); g.fillStyle = '#2b2927'; g.fillRect(z * .22, z * .32, z * .56, z * .36);
+    g.strokeStyle = '#141312'; g.lineWidth = Math.max(2.5, z * .24); g.beginPath(); g.moveTo(z / 2, z * (.5 - far + .05)); g.lineTo(z / 2, z * .95); g.stroke();
     g.strokeStyle = c; g.lineWidth = Math.max(1.5, z * .13); g.beginPath(); g.moveTo(z / 2, z * (.5 - far + .05)); g.lineTo(z / 2, z * .95); g.stroke();
     g.fillStyle = c; g.beginPath(); g.moveTo(z * .22, z * .78); g.lineTo(z * .78, z * .78); g.lineTo(z * .5, z * 1.16); g.fill();
     g.beginPath(); g.arc(z / 2, z * (.5 - far + .05), z * .13, 0, 7); g.fill();
+  } else if (e.pole && IMG[e.name] && z >= 11) { slot(e.name, z * .04, z * .04, z * .92);
   } else if (e.pole) {
+    g.fillStyle = 'rgba(0,0,0,.4)'; g.beginPath(); g.arc(z * .55, z * .58, z * .38, 0, 7); g.fill();
     g.fillStyle = '#fff'; g.beginPath(); g.arc(z / 2, z / 2, z * .36, 0, 7); g.fill();
-    g.fillStyle = '#123f78'; g.beginPath(); g.moveTo(z * .56, z * .2); g.lineTo(z * .32, z * .55); g.lineTo(z * .48, z * .55); g.lineTo(z * .44, z * .8); g.lineTo(z * .68, z * .43); g.lineTo(z * .52, z * .43); g.fill();
+    g.fillStyle = '#231d08'; g.beginPath(); g.moveTo(z * .56, z * .2); g.lineTo(z * .32, z * .55); g.lineTo(z * .48, z * .55); g.lineTo(z * .44, z * .8); g.lineTo(z * .68, z * .43); g.lineTo(z * .52, z * .43); g.fill();
   } else {
     const c = plan.belt.color, w = e.w * z;
-    g.fillStyle = '#39424d'; g.fillRect(0, 0, w + .5, z + .5);
+    g.fillStyle = '#2f2e2d'; g.fillRect(0, 0, w + .5, z + .5);
     if (e.split) { g.strokeStyle = c; g.lineWidth = Math.max(1.5, z * .12); g.strokeRect(z * .1, z * .2, w - z * .2, z * .6); g.beginPath(); for (const cx of [.5, 1.5]) { g.moveTo(z * (cx - .18), z * .4); g.lineTo(z * cx, z * .64); g.lineTo(z * (cx + .18), z * .4); } g.stroke(); }
     else {
       g.translate(z / 2, z / 2); g.rotate(e.dir * Math.PI / 8);      // Fahrtrichtung zeigt nach oben
-      if (e.ug) { g.fillStyle = c; const f = e.ug === 'input' ? -1 : 1; g.fillRect(-z * .42, f < 0 ? -z * .5 : 0, z * .84, z * .5); g.fillStyle = '#232b35'; g.beginPath(); g.moveTo(-z * .2, f < 0 ? -z * .12 : z * .36); g.lineTo(0, f < 0 ? -z * .38 : z * .1); g.lineTo(z * .2, f < 0 ? -z * .12 : z * .36); g.fill(); }
+      if (e.ug) { g.fillStyle = c; const f = e.ug === 'input' ? -1 : 1; g.fillRect(-z * .42, f < 0 ? -z * .5 : 0, z * .84, z * .5); g.fillStyle = '#2f2e2d'; g.beginPath(); g.moveTo(-z * .2, f < 0 ? -z * .12 : z * .36); g.lineTo(0, f < 0 ? -z * .38 : z * .1); g.lineTo(z * .2, f < 0 ? -z * .12 : z * .36); g.fill(); }
       else {
-        g.fillStyle = '#8c98a4'; g.fillRect(-z * .5, -z * .5, z * .07, z + .5); g.fillRect(z * .43, -z * .5, z * .07, z + .5);
+        g.fillStyle = '#a7a59f'; g.fillRect(-z * .5, -z * .5, z * .07, z + .5); g.fillRect(z * .43, -z * .5, z * .07, z + .5);
         const big = z >= 11 && (e.x + e.y) % 2 === 0, k = .24; if (!big) { g.strokeStyle = c; g.lineWidth = Math.max(1, z * .1); g.beginPath(); g.moveTo(-z * k, z * .16); g.lineTo(0, -z * .14); g.lineTo(z * k, z * .16); g.stroke(); }
         else { g.rotate(-e.dir * Math.PI / 8); const v = e.dir % 8 === 0, l = e.items[0], q = e.items[1] || l, a = e.dir === 4 || e.dir === 8 ? 1 : -1, d = z * .22, f = z * .56;
           // linke Bandseite in Fahrtrichtung: nach rechts = oben, nach unten = rechts
@@ -315,13 +326,16 @@ function ent(e) {
 }
 function paint() {
   const css = getComputedStyle(document.body), z = view.z, X = c => c * z - view.x, Y = c => c * z - view.y;
-  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = css.backgroundColor; g.fillRect(0, 0, W0, H0);
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.imageSmoothingQuality = 'high'; g.fillStyle = '#6a5a45'; g.fillRect(0, 0, W0, H0);
+  { const t = 16 * z, ox = -(((view.x % t) + t) % t), oy = -(((view.y % t) + t) % t); if (t > 60) for (let x = ox; x < W0; x += t) for (let y = oy; y < H0; y += t) g.drawImage(soil, x, y, t + .6, t + .6); }
+  // Betonplatte unter jeder Maschinenreihe
+  for (const b of plan.blocks) { const x = X(b.xs[0] - 1.5), y = Y(b.nearY - 1.5), w = (b.x1 - b.xs[0] + 4) * z, h = (b.outY - b.nearY + 3.4) * z; g.globalAlpha = st.step < 0 || st.step === b.index ? 1 : .35; g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(x + z * .15, y + z * .2, w, h); g.fillStyle = '#8b8983'; g.fillRect(x, y, w, h); } g.globalAlpha = 1;
   const x0 = Math.floor(view.x / z), x1 = Math.ceil((view.x + W0) / z), y0 = Math.floor(view.y / z), y1 = Math.ceil((view.y + H0) / z);
-  for (const [n, a] of [[1, .1], [5, .24]]) { if (n === 1 && z < 7) continue; g.strokeStyle = `rgba(255,255,255,${a})`; g.lineWidth = 1; g.beginPath();
+  for (const [n, a] of [[1, .16], [5, .4]]) { if (n === 1 && z < 7) continue; g.strokeStyle = `rgba(24,20,14,${a})`; g.lineWidth = 1; g.beginPath();
     for (let i = Math.ceil(x0 / n) * n; i <= x1; i += n) { g.moveTo(Math.round(X(i)) + .5, 0); g.lineTo(Math.round(X(i)) + .5, H0); }
     for (let i = Math.ceil(y0 / n) * n; i <= y1; i += n) { g.moveTo(0, Math.round(Y(i)) + .5); g.lineTo(W0, Math.round(Y(i)) + .5); } g.stroke(); }
   const vis = plan.ents.filter(e => e.x + e.w >= x0 && e.x <= x1 && e.y + e.h >= y0 - 2 && e.y <= y1 + 1), s = st.step;
-  const al = e => s < 0 || e.step === s ? 1 : e.step < s ? .4 : .12;
+  const al = e => s < 0 || e.step === s ? 1 : e.step < s ? .45 : .16;
   if (z > 7) { g.setLineDash([z * .25, z * .25]); g.lineWidth = Math.max(1, z * .1); g.strokeStyle = plan.belt.color;
     for (const e of plan.ents) if (e.ug === 'input' && e.x >= x0 && e.x <= x1 && e.to >= y0 && e.y <= y1) { g.globalAlpha = al(e) * .8; g.beginPath(); g.moveTo(X(e.x + .5), Y(e.y + 1)); g.lineTo(X(e.x + .5), Y(e.to)); g.stroke(); } g.setLineDash([]); }
   for (const e of vis) if (!e.arm) { g.globalAlpha = al(e); ent(e); }
@@ -329,19 +343,27 @@ function paint() {
   g.globalAlpha = 1; g.textAlign = 'left'; g.fillStyle = '#fff'; g.textBaseline = 'middle';
   const fs = Math.max(13, Math.min(18, z * .95)); g.font = `600 ${fs}px "Barlow Semi Condensed",Barlow,sans-serif`;
   // Beschriftung der Hauptstränge
-  for (const l of Object.values(plan.lanes)) if (l.raw) { const x = X(l.x + .5), k = Math.max(14, Math.min(z * 1.7, 30));
-    icon(l.id, x - k / 2, Y(0) - k - 4, k); g.save(); g.translate(x, Y(0) - k - 10); g.rotate(-Math.PI / 2.6); if (2 * z >= 13) g.fillText(ITEMS[l.id].name, 0, 0); g.restore(); }
-  const L = plan.lanes[plan.o.target], ty = Y(plan.h); icon(L.id, X(L.x + .5) - 13, ty + 3, 26); g.fillText('Fertig: ' + ITEMS[L.id].name, X(L.x + .5) + 18, ty + 17);
+  g.shadowColor = 'rgba(0,0,0,.8)'; g.shadowBlur = 4;
+  for (const l of Object.values(plan.lanes)) if (l.raw) { g.fillStyle = '#fff'; const x = X(l.x + .5), k = Math.max(14, Math.min(z * 1.85, 40));
+    slot(l.id, x - k / 2, Y(0) - k - 4, k); g.fillStyle = '#fff'; g.save(); g.translate(x, Y(0) - k - 10); g.rotate(-Math.PI / 2.6); if (2 * z >= 13) g.fillText(ITEMS[l.id].name, 0, 0); g.restore(); }
+  const L = plan.lanes[plan.o.target], ty = Y(plan.h); slot(L.id, X(L.x + .5) - 16, ty + 2, 32); g.fillStyle = '#fff'; g.fillText('Fertig: ' + ITEMS[L.id].name, X(L.x + .5) + 22, ty + 18);
+  g.shadowBlur = 0; g.shadowColor = 'transparent';
   for (const b of plan.blocks) { if (s >= 0 && b.index !== s) continue; const y = Y(b.outY + 1) + fs * .85; if (y < -20 || y > H0 + 20 || (plan.h * z / plan.blocks.length < fs * 2.2)) continue;
-    const t = `${b.index + 1}. ${b.n} × ${ITEMS[b.id].name}`, tx = X(b.xs[0]), tw = g.measureText(t).width; g.fillStyle = css.backgroundColor; g.fillRect(tx - 4, y - fs * .62, tw + 8, fs * 1.24); g.fillStyle = '#fff'; g.fillText(t, tx, y); }
+    const t = `${b.index + 1}. ${b.n} × ${ITEMS[b.id].name}`, tx = X(b.xs[0]), tw = g.measureText(t).width; g.fillStyle = css.backgroundColor; g.beginPath(); g.fillRect(tx - 4, y - fs * .62, tw + 8, fs * 1.24); g.fillStyle = '#fff'; g.fillText(t, tx, y); }
+  // Lineal: Spalten oben, Zeilen links, wie auf Karopapier (Feld 1 = erste Spalte)
+  g.fillStyle = '#262422'; g.fillRect(0, 0, W0, 22); g.fillRect(0, 0, 32, H0); g.font = '600 13px Barlow,sans-serif'; g.textAlign = 'center'; g.fillStyle = '#f6f2ea';
+  const stepN = [1, 5, 10, 20, 50].find(n => n * z >= 26) || 100;
+  for (let i = Math.max(0, x0); i < Math.min(plan.w, x1); i++) if ((i + 1) % stepN === 0 || i === 0) { const x = X(i + .5); if (x > 42) g.fillText(i + 1, x, 12); }
+  for (let i = Math.max(0, y0); i < Math.min(plan.h, y1); i++) if ((i + 1) % stepN === 0 || i === 0) { const y = Y(i + .5); if (y > 30) g.fillText(i + 1, 16, y); }
+  if (hover) { const a = X(hover.x), b = Y(hover.y); g.fillStyle = '#ffd53d'; g.fillRect(a, 19, hover.w * z, 3); g.fillRect(29, b, 3, hover.h * z); }
   if (hover) { g.strokeStyle = '#ffd53d'; g.lineWidth = 3; g.strokeRect(X(hover.x), Y(hover.y), hover.w * z, hover.h * z); }
 }
 const DIR = { 0: 'nach oben', 4: 'nach rechts', 8: 'nach unten', 12: 'nach links' };
 function showInfo() {
   const e = hover, n = l => [...new Set(l)].map(i => ITEMS[i].name).join(' + ');
-  $('info').textContent = !e ? 'Ziehen verschiebt, Mausrad zoomt. Tipp auf ein Teil, um zu sehen, was es ist.' :
-    e.recipe ? `${nameOf(e.name)}: ${ITEMS[e.recipe].name}` : e.arm ? `${nameOf(e.name)}, greift oben, legt unten ab: ${n(e.items)}` : e.pole ? nameOf(e.name) :
-    `${nameOf(e.name)}${e.ug ? (e.ug === 'input' ? ' (Eingang)' : ' (Ausgang)') : ''} ${DIR[e.dir]}: ${n(e.items)}`;
+  if (!e) { $('info').textContent = 'Tipp auf ein Teil, um zu sehen, was es ist. Ziehen verschiebt, Mausrad zoomt.'; return; }
+  const pos = `Spalte ${e.x + 1}, Zeile ${e.y + 1}`, what = e.recipe ? 'stellt her: ' + ITEMS[e.recipe].name : e.arm ? 'nimmt oben, legt unten ab: ' + n(e.items) : e.pole ? 'versorgt die Teile rundherum mit Strom' : `${e.ug ? (e.ug === 'input' ? 'Eingang, ' : 'Ausgang, ') : ''}läuft ${DIR[e.dir]}: ${n(e.items)}`;
+  $('info').innerHTML = ic(e.name) + (e.pole ? '' : ic(e.recipe || e.items[0])) + `<span><b>${nameOf(e.name)}</b><small>${what}</small><small>${pos}</small></span>`;
 }
 const at = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
 const pick = e => { const [x, y] = at(e), h = grid.get(Math.floor((x + view.x) / view.z) + ',' + Math.floor((y + view.y) / view.z)) || null; if (h !== hover) { hover = h; showInfo(); draw(); } };
